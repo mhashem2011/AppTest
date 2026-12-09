@@ -155,9 +155,9 @@
 <script>
 const RATE = 3.75;              // 1 USD = 3.75 SAR
 const TARGET = 90000;           // Neveen Money target (SAR)
-const APP_VERSION = "MH25";
-const STORE = "cashflow.v23";
-// Older keys, newest first. v5-v22 are excluded on purpose: this reset
+const APP_VERSION = "MH26";
+const STORE = "cashflow.v24";
+// Older keys, newest first. v5-v23 are excluded on purpose: this reset
 // (new wallets, plan restarted at December) must load fresh.
 const LEGACY_STORES = ["cashflow.v4","cashflow.v3","cashflow.v2","cashflow.v1"];
 // Calendar position of each month, used to pick "today" and to backfill saves
@@ -187,35 +187,30 @@ function defaultData(){
     // Funds available today, split into named wallets. Each holds an amount in
     // its own currency; the SAR total is the opening balance for December.
     wallets: [
-      {label:"Emirates NBD CC", cur:"SAR", amt:7349.45},
-      {label:"Inma 000",        cur:"SAR", amt:161.83},
-      {label:"Meem CC",         cur:"SAR", amt:1505.24},
+      {label:"Emirates NBD CC", cur:"SAR", amt:7054.87},
+      {label:"Inma 000",        cur:"SAR", amt:100.83},
+      {label:"Meem CC",         cur:"SAR", amt:769.08},
       {label:"Inma 001",        cur:"SAR", amt:0},
-      {label:"IZ CC",           cur:"SAR", amt:29.72},
+      {label:"IZ CC",           cur:"SAR", amt:3.25},
       {label:"Inma SAVINGS",    cur:"SAR", amt:10},
       {label:"RL Inma 002",     cur:"SAR", amt:46.08},
-      {label:"STC pay",         cur:"SAR", amt:52.86},
+      {label:"STC pay",         cur:"SAR", amt:76.16},
       {label:"Mobily Pay",      cur:"SAR", amt:0.05},
-      {label:"Home SAR",        cur:"SAR", amt:5380},
+      {label:"Home SAR",        cur:"SAR", amt:7380},
       {label:"Home USD",        cur:"USD", amt:260},
       {label:"SY USD Aya",      cur:"USD", amt:15066},
       {label:"SY USD DD",       cur:"USD", amt:0},
-      {label:"Physical wallet", cur:"SAR", amt:500}
+      {label:"Physical wallet", cur:"SAR", amt:1100}
     ],
     // Plan runs December 2026 - January 2027. Each month's flows land on the
     // 1st; the wallet total is December's opening balance. December's salary
     // and some of its payments are already in the wallets, so they are absent.
     months: [
       {key:"Dec-26", y:2026, m:12, name:"December 2026",  inflows:[],
-                                            outflows:[{label:"Car", sar:3296.12},
-                                                      {label:"Bills", sar:1000},
-                                                      {label:"Grocery", sar:1200},
+                                            outflows:[{label:"Grocery", sar:1200},
                                                       {label:"Cigs & Iqos", sar:1200},
                                                       {label:"Natoor", sar:300},
-                                                      {label:"Fuel", sar:200},
-                                                      {label:"Shein", sar:168.61},
-                                                      {label:"Trendyol", sar:195.69},
-                                                      {label:"Tabby Tamara Misc", sar:350}]},
+                                                      {label:"Fuel", sar:200}]},
       {key:"Jan-27", y:2027, m:1,  name:"January 2027",   inflows:salary(),
                                             outflows:[{label:"DAD SY", cur:"USD", amt:350},
                                                       {label:"Nas Tamara Sy Fmly", sar:400},
