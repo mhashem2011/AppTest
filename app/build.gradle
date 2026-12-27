@@ -10,8 +10,8 @@ android {
         applicationId "com.hashem.cashflow"
         minSdk 24
         targetSdk 34
-        versionCode 40
-        versionName "MH29"
+        versionCode 41
+        versionName "MH30"
     }
 
     signingConfigs {
